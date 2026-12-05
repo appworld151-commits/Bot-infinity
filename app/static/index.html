@@ -1,59 +1,27 @@
 <!doctype html>
-<html lang="ku" dir="rtl">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Skilled Study | Poster Studio</title><link rel="stylesheet" href="/static/style.css">
-</head>
-<body>
-<header class="topbar"><a class="brand" href="#"><span class="brandmark">SS</span><span><b>Skilled Study</b><small>Poster Studio</small></span></a><span class="online"><i></i> ئامادەی کارکردن</span></header>
-<main>
-<section class="hero"><div class="eyebrow">LEARN • DESIGN • SHARE</div><h1>بەخێربێیت بۆ Skilled Study</h1><p>پۆستەر دروست بکە، دەق لە وێنە دەربهێنە و وێنەکانت بکە بە PDF.</p></section>
-<nav class="tabs"><button class="tab active" data-panel="poster">🎨 Poster</button><button class="tab" data-panel="ocr">📝 Image to Text</button><button class="tab" data-panel="pdf">📄 Image to PDF</button></nav>
-
-<section class="panel active" id="poster">
-<div class="panel-title"><div><h2>Poster Studio</h2><p>قاڵب هەڵبژێرە، دەق و خانەکانت ڕێکبخە، پاشان PNG دابگرە.</p></div><span class="pill">Design editor</span></div>
-<div class="template-row">
-<button class="template selected" data-template="blue"><span class="sample blue"></span><b>Blue Study</b></button>
-<button class="template" data-template="green"><span class="sample green"></span><b>Green Notes</b></button>
-<button class="template" data-template="paper"><span class="sample paper"></span><b>Paper Classic</b></button>
-<button class="template" data-template="dark"><span class="sample dark"></span><b>Dark Study</b></button>
-<button class="template" data-template="purple"><span class="sample purple"></span><b>Purple Class</b></button>
-</div>
-<div class="editor-grid">
-<form id="editor" class="controls">
-<h3>ناوەڕۆک و دەستکاری</h3>
-<label>Title<input id="title" value="Skilled Study" maxlength="65"></label>
-<label>دەقی بەشەکان<textarea id="body" rows="6" placeholder="هەر بەشێک لە هێڵێکی نوێ یان بە بۆشایی جیا بکەرەوە">بەشی یەکەم: بابەت و یاساکە بنووسە
+<html lang="ku" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Skilled Study | Poster Editor</title><link rel="stylesheet" href="/static/style.css"></head>
+<body><header class="topbar"><a class="brand" href="#"><span class="brandmark">SS</span><span><b>Skilled Study</b><small>Poster Studio</small></span></a><span class="online"><i></i> ئامادەی کارکردن</span></header>
+<main><section class="hero"><div class="eyebrow">LEARN • DESIGN • SHARE</div><h1>بەخێربێیت بۆ Poster Editor</h1><p>قاڵب هەڵبژێرە، وێنە و دەق زیاد بکە، شوێن و قەبارەیان بگۆڕە.</p></section>
+<nav class="tabs"><button class="tab active" data-panel="poster">🎨 Poster Editor</button><button class="tab" data-panel="ocr">📝 Image to Text</button><button class="tab" data-panel="pdf">📄 Image to PDF</button></nav>
+<section class="panel active" id="poster"><div class="panel-title"><div><h2>Poster Studio</h2><p>قاڵب هەڵبژێرە و پۆستەرەکەت دەستکاری بکە.</p></div><span class="pill">Drag & Resize</span></div>
+<div class="template-row"><button class="template selected" data-template="blue"><span class="sample blue"></span><b>Blue Study</b></button><button class="template" data-template="green"><span class="sample green"></span><b>Green Notes</b></button><button class="template" data-template="paper"><span class="sample paper"></span><b>Paper Classic</b></button><button class="template" data-template="dark"><span class="sample dark"></span><b>Dark Study</b></button><button class="template" data-template="purple"><span class="sample purple"></span><b>Purple Class</b></button></div>
+<div class="editor-grid"><form id="editor" class="controls"><h3>ناوەڕۆک و دەستکاری</h3>
+<label>Add Title — ناونیشان<input id="title" value="Skilled Study" maxlength="65"></label>
+<label>Add Texts — دەقەکان<textarea id="body" rows="6">بەشی یەکەم: بابەت و یاساکە بنووسە
 
 بەشی دووەم: نموونە و ڕوونکردنەوە
 
 بەشی سێیەم: تێبینی گرنگ</textarea></label>
+<button type="button" class="secondary" id="addText">＋ زیادکردنی دەقی نوێ</button>
 <div class="field-grid"><label>ڕەنگی نووسین<input id="textColor" type="color" value="#173b70"></label><label>ڕەنگی پاشبنەما<input id="bgColor" type="color" value="#eef5ff"></label></div>
-<label>Watermark<input id="watermark" value="@skilled_study"></label>
-<label>Upload Your Own — وێنەکەت وەک پاشبنەما
-  <input id="backgroundImage" type="file" accept="image/*">
-</label>
-<button type="button" class="secondary" id="clearBackground">سڕینەوەی پاشبنەمای بارکراو</button>
+<label>Add Watermark — واتەرمارک<input id="watermark" value="@skilled_study"></label>
+<label>Upload Your Own — وێنە وەک پاشبنەما<input id="backgroundImage" type="file" accept="image/*"></label><button type="button" class="secondary" id="clearBackground">سڕینەوەی پاشبنەما</button>
 <label>ناوی بەکارهێنەر<input id="username" placeholder="ناوی بەکارهێنەر (ئارەزوومەندانە)"></label>
-<div class="logo-options">
-  <label class="checkline"><input id="showInfinity" type="checkbox" checked> پیشاندانی لۆگۆی INFINITY SCIENCE 12</label>
-  <label class="checkline"><input id="showSkilled" type="checkbox" checked> پیشاندانی لۆگۆی Skilled Study</label>
-</div>
-<div class="field-grid"><label>زیادکردنی وێنە<input id="photo" type="file" accept="image/*"></label><label>لۆگۆی زیادە (ئارەزوومەندانە)<input id="logo" type="file" accept="image/*"></label></div>
-<div class="field-grid"><button type="button" class="secondary" id="addBox">＋ زیادکردنی خانە</button><button type="button" class="secondary" id="addShape">◇ زیادکردنی شێوە</button></div>
-<button type="button" class="secondary" id="addBullet">• زیادکردنی خاڵ</button>
-<button type="button" class="primary" id="download">داگرتنی پۆستەر بە PNG</button>
-<p class="hint">تێبینی: لۆگۆ و وێنە تەنها لە پۆستەری ئێستادا بەکاردێن؛ لە وەشانی داهاتوودا دەتوانین هەڵگرتنی هەمیشەیی زیاد بکەین.</p>
-</form>
-<div class="preview-wrap"><div class="preview-head"><b>پێشبینینی پۆستەر</b><span>1080 × 1350</span></div><canvas id="posterCanvas" width="1080" height="1350"></canvas></div>
-</div>
-</section>
-
-<section class="panel" id="ocr"><div class="panel-title"><div><h2>Image to Text</h2><p>وێنە هەڵبژێرە و دەقی ناو وێنەکە دەربهێنە.</p></div></div><form id="ocrForm" class="tool-form"><label>وێنە <input type="file" name="file" accept="image/*" required></label><label>زمان <select name="language" id="ocrLanguage"><option value="eng">English</option><option value="ara">Arabic (ئەگەر داتاکە دامەزرابێت)</option><option value="sor">کوردی سۆرانی — ڕێگای جێگرەوە</option></select></label><button class="primary">دەرهێنانی دەق</button></form><div id="soraniFallback" class="fallback" hidden><h3>ڕێگای جێگرەوە بۆ دەقی کوردی سۆرانی</h3><p>OCR ـی ئێستای ئەم پڕۆژەیە پشتگیرییەکی دڵنیای بۆ سۆرانی نییە. بۆ وەرگرتنی ئەنجامی باشتر، ئەم هەنگاوانە جێبەجێ بکە:</p><ol><li>بچۆ بۆ <a href="https://claude.ai/" target="_blank" rel="noopener">claude.ai</a>.</li><li>New Chat بکەرەوە.</li><li>لە Attachment وێنەکان یان PDF ـەکە هەڵبژێرە و باربکە.</li><li>ئەم پرۆمپتەی خوارەوە بنێرە.</li></ol><pre id="claudePrompt" class="prompt">سڵاو کڵاودی دەزانم تۆ باشتریین ئامرازی بۆ دەرهێنانی دەق لە وێنە ئەوجە سەیری ئەو وێنانە یان پدف بکە کە ناردوومە دەمەوێ بەبێ هیچ هەڵەیەک بیکەی ، ئەگەر هەر شوێنێک ڕوون نەبوو پێم بلێ.
-
-دەست پێبکە</pre><button type="button" class="secondary" id="copyClaudePrompt">Copy Prompt</button><p class="hint">تێبینی: Claude دەبێت فایلەکە خۆت بۆی باربکەیت؛ ئەپەکە ناتوانێت بە شێوەی خۆکار فایلەکەت بۆ Claude بنێرێت.</p></div><pre id="ocrResult" class="output"></pre></section>
-
-<section class="panel" id="pdf"><div class="panel-title"><div><h2>Image to PDF</h2><p>یەک یان چەند وێنە هەڵبژێرە و بیگۆڕە بۆ PDF.</p></div></div><form id="pdfForm" class="tool-form"><label>وێنەکان <input type="file" name="files" accept="image/*" multiple required></label><button class="primary">دروستکردنی PDF</button></form><div id="pdfResult" class="output"></div></section>
-<footer>Skilled Study • Study resources and creative tools</footer>
-</main><script src="/static/app.js"></script>
-</body></html>
+<div class="logo-options"><label class="checkline"><input id="showInfinity" type="checkbox" checked> پیشاندانی لۆگۆی INFINITY SCIENCE 12</label><label class="checkline"><input id="showSkilled" type="checkbox" checked> پیشاندانی لۆگۆی Skilled Study</label></div>
+<div class="field-grid"><label>زیادکردنی وێنە<input id="photo" type="file" accept="image/*"></label><label>لۆگۆی زیادە<input id="logo" type="file" accept="image/*"></label></div>
+<div class="field-grid"><button type="button" class="secondary" id="addBox">＋ Add Box</button><button type="button" class="secondary" id="addShape">◇ Add Shapes</button></div>
+<button type="button" class="secondary" id="addBullet">• زیادکردنی خاڵ</button><button type="button" class="primary" id="download">داگرتنی پۆستەر بە PNG</button>
+<p class="hint">بۆ گواستنەوە، لەسەر بەشەکە ڕابگرە و بجوڵێنە. بۆ گۆڕینی قەبارە، گۆشەی خوارەوەی ڕاستی ڕابکێشە. دوو کلیک لەسەر دەق بکە بۆ دەستکاری.</p></form>
+<div class="preview-wrap"><div class="preview-head"><b>پێشبینینی پۆستەر</b><span>1080 × 1350</span></div><canvas id="posterCanvas" width="1080" height="1350"></canvas></div></div></section>
+<section class="panel" id="ocr"><div class="panel-title"><div><h2>Image to Text</h2><p>وێنە هەڵبژێرە و دەقی ناو وێنەکە دەربهێنە.</p></div></div><form id="ocrForm" class="tool-form"><label>وێنە <input type="file" name="file" accept="image/*" required></label><label>زمان <select name="language" id="ocrLanguage"><option value="eng">English</option><option value="ara">Arabic</option><option value="sor">کوردی سۆرانی — ڕێگای جێگرەوە</option></select></label><button class="primary">دەرهێنانی دەق</button></form><div id="soraniFallback" class="fallback" hidden><h3>ڕێگای جێگرەوە بۆ دەقی کوردی سۆرانی</h3><p>بۆ ئەنجامی باشتر، وێنەکە لە Claude باربکە.</p><a href="https://claude.ai/" target="_blank" rel="noopener">کردنەوەی Claude</a><pre id="claudePrompt" class="prompt">تکایە دەقی ناو ئەم وێنەیە بە وردی دەربهێنە و هیچ بەشێک مەگۆڕە.</pre><button type="button" class="secondary" id="copyClaudePrompt">Copy Prompt</button></div><pre id="ocrResult" class="output"></pre></section>
+<section class="panel" id="pdf"><div class="panel-title"><div><h2>Image to PDF</h2><p>یەک یان چەند وێنە هەڵبژێرە و بیگۆڕە بۆ PDF.</p></div></div><form id="pdfForm" class="tool-form"><label>وێنەکان <input type="file" name="files" accept="image/*" multiple required></label><button class="primary">دروستکردنی PDF</button></form><div id="pdfResult" class="output"></div></section><footer>Skilled Study • Poster Editor</footer></main><script src="/static/app.js"></script></body></html>
