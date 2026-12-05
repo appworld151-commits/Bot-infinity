@@ -4,6 +4,8 @@ from io import BytesIO
 from collections import defaultdict
 
 import httpx
+import uvicorn
+from app.main import app as web_app
 from aiogram import Bot, Dispatcher, F
 from aiogram.filters import CommandStart, Command
 from aiogram.types import Message, ReplyKeyboardMarkup, KeyboardButton, BufferedInputFile, InlineKeyboardMarkup, InlineKeyboardButton, WebAppInfo
@@ -11,7 +13,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 TOKEN = os.getenv("BOT_TOKEN", "").strip()
-API = os.getenv("API_BASE_URL", "http://127.0.0.1:8000").rstrip("/")
+API = os.getenv("API_BASE_URL", "https://infinity-bot-0c51.fadehost.app").rstrip("/")
 if not TOKEN:
     raise RuntimeError("BOT_TOKEN is missing. Add it to your hosting environment variables.")
 
@@ -119,7 +121,14 @@ async def pdf_done(message: Message):
         await message.answer(f"نەتوانرا PDF دروست بکرێت: {exc}")
 
 async def main():
-    await dp.start_polling(bot)
+    # Run the FastAPI web app and Telegram polling together in one container.
+    port = int(os.getenv("PORT", "8080"))
+    config = uvicorn.Config(web_app, host="0.0.0.0", port=port, log_level="info")
+    server = uvicorn.Server(config)
+    await asyncio.gather(
+        dp.start_polling(bot),
+        server.serve(),
+    )
 
 if __name__ == "__main__":
     asyncio.run(main())
