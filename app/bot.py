@@ -6,7 +6,7 @@ from collections import defaultdict
 import httpx
 from aiogram import Bot, Dispatcher, F
 from aiogram.filters import CommandStart, Command
-from aiogram.types import Message, ReplyKeyboardMarkup, KeyboardButton, BufferedInputFile, InlineKeyboardMarkup, InlineKeyboardButton
+from aiogram.types import Message, ReplyKeyboardMarkup, KeyboardButton, BufferedInputFile, InlineKeyboardMarkup, InlineKeyboardButton, WebAppInfo
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -21,7 +21,7 @@ pdf_sessions = defaultdict(list)
 ocr_mode = set()
 
 keyboard = ReplyKeyboardMarkup(keyboard=[
-    [KeyboardButton(text="🎨 Poster"), KeyboardButton(text="📝 Image to Text")],
+    [KeyboardButton(text="🎨 Poster", web_app=WebAppInfo(url=f"{API}/")), KeyboardButton(text="📝 Image to Text")],
     [KeyboardButton(text="📄 Image to PDF"), KeyboardButton(text="ℹ️ Help")]
 ], resize_keyboard=True)
 
@@ -40,44 +40,23 @@ async def start(message: Message):
 async def help_cmd(message: Message):
     await message.answer(
         "فەرمانەکان:\n"
-        "/poster — ڕێنمایی پۆستەر\n"
-        "/makeposter | ناونیشان | دەق — دروستکردنی پۆستەر\n"
+        "/poster — کردنەوەی Poster Editor\n"
         "/ocr — پاشان وێنە بنێرە بۆ OCR\n"
         "/sorani_ocr — ڕێنمایی دەرهێنانی دەقی سۆرانی بە Claude\n"
         "/pdf_start — دەستپێکردنی کۆکردنەوەی وێنە\n"
         "/pdf_done — دروستکردنی PDF لە وێنەکان"
     )
 
-@dp.message(F.text == "🎨 Poster")
 @dp.message(Command("poster"))
 async def poster_help(message: Message):
-    # Open the visual editor instead of showing the old /makeposter text format.
     editor_keyboard = InlineKeyboardMarkup(inline_keyboard=[
-        [InlineKeyboardButton(text="🎨 Open Poster Studio", url=f"{API}/")]
+        [InlineKeyboardButton(text="🎨 کردنەوەی Poster Editor", url=f"{API}/")]
     ])
     await message.answer(
-        "🎨 Poster Studio\n\n"
-        "قالب هەڵبژێرە یان وێنەی خۆت وەک پاشبنەما باربکە، "
-        "پاشان دەستکاری پۆستەرەکەت بکە و بە PNG دایبگرە.",
+        "🎨 Poster Editor\\n\\n"
+        "بۆ دەستکاریکردنی پۆستەر، کرتە لە دوگمەی خوارەوە بکە.",
         reply_markup=editor_keyboard
     )
-
-@dp.message(Command("makeposter"))
-async def make_poster(message: Message):
-    raw = (message.text or "").partition(" ")[2]
-    parts = [p.strip() for p in raw.split("|", 2)]
-    if len(parts) < 3:
-        await message.answer("فۆرمات:\n/makeposter | ناونیشان | دەقی پۆستەر")
-        return
-    try:
-        async with httpx.AsyncClient(timeout=60) as client:
-            response = await client.post(f"{API}/api/poster", data={
-                "title": parts[1], "body": parts[2], "template": "blue", "watermark": "@skilled_study"
-            })
-            response.raise_for_status()
-        await message.answer_document(BufferedInputFile(response.content, filename="skilled-study-poster.png"))
-    except Exception as exc:
-        await message.answer(f"نەتوانرا پۆستەر دروست بکرێت: {exc}")
 
 @dp.message(Command("ocr"))
 @dp.message(F.text == "📝 Image to Text")
