@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: skilled-study-poster-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: API_BASE_URL
+        sync: false
+      - key: TESSERACT_CMD
+        value: /usr/bin/tesseract
+  - type: worker
+    name: skilled-study-poster-bot
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    dockerCommand: python -m app.bot
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: API_BASE_URL
+        sync: false
+      - key: TESSERACT_CMD
+        value: /usr/bin/tesseract
