@@ -13,7 +13,7 @@ load_dotenv()
 TOKEN = os.getenv("BOT_TOKEN", "").strip()
 API = os.getenv("API_BASE_URL", "http://127.0.0.1:8000").rstrip("/")
 if not TOKEN:
-    raise RuntimeError("BOT_TOKEN is missing. Add it to your .env file or hosting environment variables.")
+    raise RuntimeError("BOT_TOKEN is missing. Add it to your hosting environment variables.")
 
 bot = Bot(TOKEN)
 dp = Dispatcher()
@@ -29,7 +29,7 @@ keyboard = ReplyKeyboardMarkup(keyboard=[
 async def start(message: Message):
     await message.answer(
         "بەخێربێیت بۆ Skilled Study Bot!\n\n"
-        "🎨 Poster — دروستکردنی پۆستەر\n"
+        "🎨 Poster — کردنەوەی دەستکاریکەری پۆستەر\n"
         "📝 Image to Text — دەرهێنانی دەق لە وێنە\n"
         "📄 Image to PDF — کۆکردنەوەی وێنەکان بۆ PDF",
         reply_markup=keyboard
@@ -42,19 +42,20 @@ async def help_cmd(message: Message):
         "فەرمانەکان:\n"
         "/poster — کردنەوەی Poster Editor\n"
         "/ocr — پاشان وێنە بنێرە بۆ OCR\n"
-        "/sorani_ocr — ڕێنمایی دەرهێنانی دەقی سۆرانی بە Claude\n"
+        "/sorani_ocr — ڕێنمایی دەرهێنانی دەقی سۆرانی\n"
         "/pdf_start — دەستپێکردنی کۆکردنەوەی وێنە\n"
         "/pdf_done — دروستکردنی PDF لە وێنەکان"
     )
 
 @dp.message(Command("poster"))
+@dp.message(F.text == "🎨 Poster")
 async def poster_help(message: Message):
     editor_keyboard = InlineKeyboardMarkup(inline_keyboard=[
-        [InlineKeyboardButton(text="🎨 کردنەوەی Poster Editor", url=f"{API}/")]
+        [InlineKeyboardButton(text="🎨 کردنەوەی Poster Editor", web_app=WebAppInfo(url=f"{API}/"))]
     ])
     await message.answer(
-        "🎨 Poster Editor\\n\\n"
-        "بۆ دەستکاریکردنی پۆستەر، کرتە لە دوگمەی خوارەوە بکە.",
+        "🎨 Poster Editor\n\n"
+        "قاڵبی دڵخوازت هەڵبژێرە، وێنە و دەق زیاد بکە و پۆستەرەکەت بە PNG دابگرە.",
         reply_markup=editor_keyboard
     )
 
@@ -64,18 +65,10 @@ async def ocr_start(message: Message):
     ocr_mode.add(message.from_user.id)
     await message.answer("ئێستا وێنەکە بنێرە. زمانی OCR لەم وەشانەدا English ـە.")
 
-
 @dp.message(Command("sorani_ocr"))
 async def sorani_ocr_help(message: Message):
-    prompt = "سڵاو کڵاودی دەزانم تۆ باشتریین ئامرازی بۆ دەرهێنانی دەق لە وێنە ئەوجە سەیری ئەو وێنانە یان پدف بکە کە ناردوومە دەمەوێ بەبێ هیچ هەڵەیەک بیکەی ، ئەگەر هەر شوێنێک ڕوون نەبوو پێم بلێ.\n\nدەست پێبکە"
-    await message.answer(
-        "بۆ دەرهێنانی دەقی کوردی سۆرانی، OCR ـی ئێستای Bot پشتگیرییەکی دڵنیای نییە.\n\n"
-        "١. بچۆ بۆ https://claude.ai/\n"
-        "٢. New Chat بکەرەوە.\n"
-        "٣. لە Attachment وێنەکان یان PDF ـەکە باربکە.\n"
-        "٤. ئەم پرۆمپتە بنێرە:\n\n" + prompt +
-        "\n\nتێبینی: فایلەکە دەبێت خۆت لە Claude باربکەیت؛ Bot ناتوانێت بە شێوەی خۆکار بینێرێت."
-    )
+    prompt = "تکایە دەقی ناو ئەم وێنەیە بە وردی دەربهێنە و هیچ بەشێک مەگۆڕە."
+    await message.answer("بۆ دەرهێنانی دەقی کوردی سۆرانی، وێنەکە لە Claude باربکە و ئەم داواکارییە بنێرە:\n\n" + prompt + "\n\nhttps://claude.ai/")
 
 @dp.message(Command("pdf_start"))
 @dp.message(F.text == "📄 Image to PDF")
@@ -91,27 +84,22 @@ async def photo_handler(message: Message):
     stream = BytesIO()
     await bot.download_file(tg_file.file_path, destination=stream)
     data = stream.getvalue()
-
     if user_id in ocr_mode:
         try:
             async with httpx.AsyncClient(timeout=90) as client:
-                response = await client.post(f"{API}/api/image-to-text",
-                    files={"file": ("image.jpg", data, "image/jpeg")},
-                    data={"language": "eng"})
+                response = await client.post(f"{API}/api/image-to-text", files={"file": ("image.jpg", data, "image/jpeg")}, data={"language": "eng"})
                 response.raise_for_status()
-            text = response.json().get("text", "")
-            await message.answer(text[:4000] if text else "هیچ دەقێکی ڕوون نەدۆزرایەوە. ئەگەر وێنەکە بە کوردی سۆرانییە، /sorani_ocr بنووسە بۆ ڕێنمایی Claude.")
+            extracted = response.json().get("text", "")
+            await message.answer(extracted[:4000] if extracted else "هیچ دەقێکی ڕوون نەدۆزرایەوە.")
         except Exception as exc:
             await message.answer(f"OCR بەردەست نییە: {exc}")
         finally:
             ocr_mode.discard(user_id)
         return
-
     if user_id in pdf_sessions:
         pdf_sessions[user_id].append(data)
         await message.answer(f"وێنە وەرگیرا. ژمارەی وێنەکان: {len(pdf_sessions[user_id])}\nبۆ کۆتایی /pdf_done بنووسە.")
         return
-
     await message.answer("بۆ دەرهێنانی دەق /ocr بنووسە، بۆ PDF /pdf_start بنووسە.")
 
 @dp.message(Command("pdf_done"))
