@@ -10,3 +10,5 @@ main{max-width:1160px;margin:28px auto;padding:0 18px}.hero{padding:30px 36px;bo
 .checkline input{width:auto;margin:0;accent-color:#245d99}
 
 .fallback{margin-top:18px;padding:17px;border:1px solid #e7c985;background:#fffaf0;border-radius:13px;line-height:1.85}.fallback h3{margin:0 0 6px;font-size:14px;color:#805b1d}.fallback p,.fallback li{font-size:12px}.fallback a{color:#245e9c;font-weight:700}.prompt{white-space:pre-wrap;background:#fff;border:1px solid #eadfc8;padding:13px;border-radius:10px;font:12px/1.9 inherit;color:#29364a}
+
+#posterCanvas{touch-action:none;cursor:crosshair;user-select:none}.controls .hint{line-height:1.9}.controls button:disabled{opacity:.6;cursor:wait}
