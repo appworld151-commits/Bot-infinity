@@ -1,6 +1,6 @@
 const $ = id => document.getElementById(id);
 let template = "blue", extraBoxes = 0, addShape = false, addBullet = false;
-let photoImage = null, logoImage = null;
+let photoImage = null, logoImage = null, backgroundImage = null;
 const infinityLogo = new Image(), skilledLogo = new Image();
 infinityLogo.src = "/static/assets/infinity-science-12.png";
 skilledLogo.src = "/static/assets/skilled-study-logo.png";
@@ -30,12 +30,21 @@ $("addBullet").addEventListener("click",()=>{addBullet=!addBullet;draw()});
 function loadImage(file, setter){if(!file)return;const img=new Image();img.onload=()=>{setter(img);draw()};img.src=URL.createObjectURL(file)}
 $("photo").addEventListener("change",e=>loadImage(e.target.files[0],v=>photoImage=v));
 $("logo").addEventListener("change",e=>loadImage(e.target.files[0],v=>logoImage=v));
+$("backgroundImage").addEventListener("change",e=>loadImage(e.target.files[0],v=>backgroundImage=v));
+$("clearBackground").addEventListener("click",()=>{backgroundImage=null;$("backgroundImage").value="";draw()});
 function rounded(ctx,x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill();ctx.stroke()}
 function fitLines(ctx,text,font,maxWidth){ctx.font=font;const out=[];for(const para of text.split("\n")){let line="";for(const word of para.split(/\s+/)){const test=(line+" "+word).trim();if(ctx.measureText(test).width>maxWidth&&line){out.push(line);line=word}else line=test}out.push(line)}return out}
 function draw(){
  const c=$("posterCanvas"),ctx=c.getContext("2d"),p=palettes[template],W=c.width,H=c.height,pad=62;
  const bg=$("bgColor").value||p.bg,ink=$("textColor").value||p.ink;
  ctx.clearRect(0,0,W,H);ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+ if(backgroundImage){
+   const scale=Math.max(W/backgroundImage.width,H/backgroundImage.height);
+   const sw=W/scale,sh=H/scale,sx=(backgroundImage.width-sw)/2,sy=(backgroundImage.height-sh)/2;
+   ctx.drawImage(backgroundImage,sx,sy,sw,sh,0,0,W,H);
+   ctx.fillStyle=template==="dark"?"rgba(12,22,38,.42)":"rgba(255,255,255,.34)";
+   ctx.fillRect(0,0,W,H);
+ }
  ctx.strokeStyle=p.accent;ctx.lineWidth=5;ctx.beginPath();ctx.roundRect(24,24,W-48,H-48,28);ctx.stroke();
  ctx.fillStyle=p.accent;ctx.strokeStyle=p.accent;rounded(ctx,pad,68,W-2*pad,190,25);
  ctx.fillStyle="#fff";ctx.textAlign="center";ctx.textBaseline="middle";ctx.font="bold 48px Arial";
@@ -56,7 +65,7 @@ function draw(){
  const boxH=Math.min(230,(H-top-145-gap*(maxSections-1))/maxSections);
  sections.slice(0,7).forEach((s,i)=>{
   const y=top+i*(boxH+gap);
-  ctx.fillStyle=template==="dark"?"#25354e":"#ffffff";ctx.strokeStyle=p.accent;ctx.lineWidth=3;
+  ctx.fillStyle=template==="dark"?"rgba(37,53,78,.88)":"rgba(255,255,255,.88)";ctx.strokeStyle=p.accent;ctx.lineWidth=3;
   rounded(ctx,pad,y,W-2*pad,boxH,20);
   ctx.fillStyle=ink;ctx.textAlign="right";ctx.textBaseline="top";
   const prefix=addBullet?"• ":"";
