@@ -6,7 +6,7 @@ from collections import defaultdict
 import httpx
 from aiogram import Bot, Dispatcher, F
 from aiogram.filters import CommandStart, Command
-from aiogram.types import Message, ReplyKeyboardMarkup, KeyboardButton, BufferedInputFile
+from aiogram.types import Message, ReplyKeyboardMarkup, KeyboardButton, BufferedInputFile, InlineKeyboardMarkup, InlineKeyboardButton
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -51,7 +51,16 @@ async def help_cmd(message: Message):
 @dp.message(F.text == "🎨 Poster")
 @dp.message(Command("poster"))
 async def poster_help(message: Message):
-    await message.answer("ئەم فۆرماتە بنێرە:\n/makeposter | ناونیشان | دەق\n\nبۆ جیاکردنەوەی بەشەکان بۆشایی بەکاربهێنە.")
+    # Open the visual editor instead of showing the old /makeposter text format.
+    editor_keyboard = InlineKeyboardMarkup(inline_keyboard=[
+        [InlineKeyboardButton(text="🎨 Open Poster Studio", url=f"{API}/")]
+    ])
+    await message.answer(
+        "🎨 Poster Studio\n\n"
+        "قالب هەڵبژێرە یان وێنەی خۆت وەک پاشبنەما باربکە، "
+        "پاشان دەستکاری پۆستەرەکەت بکە و بە PNG دایبگرە.",
+        reply_markup=editor_keyboard
+    )
 
 @dp.message(Command("makeposter"))
 async def make_poster(message: Message):
