@@ -12,10 +12,10 @@ from aiogram.types import Message, ReplyKeyboardMarkup, KeyboardButton, Buffered
 from dotenv import load_dotenv
 
 load_dotenv()
-TOKEN = os.getenv("BOT_TOKEN", "").strip()
+TOKEN = (os.getenv("TELEGRAM_BOT_TOKEN") or os.getenv("BOT_TOKEN") or "").strip()
 API = os.getenv("API_BASE_URL", "https://infinity-bot-0c51.fadehost.app").rstrip("/")
 if not TOKEN:
-    raise RuntimeError("BOT_TOKEN is missing. Add it to your hosting environment variables.")
+    raise RuntimeError("TELEGRAM_BOT_TOKEN (or BOT_TOKEN) is missing. Add your Telegram bot token to the hosting environment variables.")
 
 bot = Bot(TOKEN)
 dp = Dispatcher()
